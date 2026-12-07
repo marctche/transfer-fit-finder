@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transfer Fit Finder API Docs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <main class="docs-page card">
+      <p class="eyebrow">Machine-readable interaction</p>
+      <h1>Transfer Fit Finder API</h1>
+      <p>All API responses use an <code>ok</code>, <code>data</code>, and <code>meta</code> envelope. Errors return <code>ok: false</code> with a code and message.</p>
+
+      <section>
+        <h2>Endpoints</h2>
+        <ul class="endpoint-list">
+          <li><code>GET /api/needs</code></li>
+          <li><code>GET /api/recommendations?club=Chelsea&amp;need=creative_midfielder</code> — season {{ default_season }}/{{ default_season + 1 }}</li>
+          <li><code>GET /api/player/&lt;player_id&gt;</code> — season {{ default_season }}/{{ default_season + 1 }}</li>
+          <li><code>GET /api/lineup?club=Chelsea</code> — predicted XI from free player-season minutes, position by position</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Supported Needs</h2>
+        <ul class="endpoint-list">
+          {% for need in needs %}
+            <li><code>{{ need.id }}</code> {{ need.label }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <a class="secondary-button" href="/">Back to dashboard</a>
+    </main>
+  </body>
+</html>

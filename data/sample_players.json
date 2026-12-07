@@ -1,0 +1,254 @@
+[
+  {
+    "id": 101,
+    "name": "Erling Haaland",
+    "age": 25,
+    "nationality": "Norway",
+    "photo": "https://media.api-sports.io/football/players/1100.png",
+    "team": {"id": 50, "name": "Manchester City", "logo": "https://media.api-sports.io/football/teams/50.png"},
+    "position": "ST",
+    "stats": {
+      "minutes": 2550,
+      "appearances": 31,
+      "goals": 27,
+      "assists": 5,
+      "shots_on_target": 52,
+      "tackles": 10,
+      "interceptions": 4,
+      "yellow_cards": 3,
+      "red_cards": 0,
+      "rating": 7.62
+    }
+  },
+  {
+    "id": 102,
+    "name": "Bukayo Saka",
+    "age": 24,
+    "nationality": "England",
+    "photo": "https://media.api-sports.io/football/players/1460.png",
+    "team": {"id": 42, "name": "Arsenal", "logo": "https://media.api-sports.io/football/teams/42.png"},
+    "position": "RW",
+    "stats": {
+      "minutes": 2820,
+      "appearances": 34,
+      "goals": 16,
+      "assists": 12,
+      "shots_on_target": 40,
+      "tackles": 38,
+      "interceptions": 19,
+      "yellow_cards": 5,
+      "red_cards": 0,
+      "rating": 7.55
+    }
+  },
+  {
+    "id": 103,
+    "name": "Bruno Fernandes",
+    "age": 31,
+    "nationality": "Portugal",
+    "photo": "https://media.api-sports.io/football/players/1485.png",
+    "team": {"id": 33, "name": "Manchester United", "logo": "https://media.api-sports.io/football/teams/33.png"},
+    "position": "CAM",
+    "stats": {
+      "minutes": 2960,
+      "appearances": 35,
+      "goals": 10,
+      "assists": 14,
+      "shots_on_target": 32,
+      "tackles": 57,
+      "interceptions": 28,
+      "yellow_cards": 8,
+      "red_cards": 0,
+      "rating": 7.38
+    }
+  },
+  {
+    "id": 104,
+    "name": "Declan Rice",
+    "age": 27,
+    "nationality": "England",
+    "photo": "https://media.api-sports.io/football/players/18836.png",
+    "team": {"id": 42, "name": "Arsenal", "logo": "https://media.api-sports.io/football/teams/42.png"},
+    "position": "CDM",
+    "stats": {
+      "minutes": 3100,
+      "appearances": 36,
+      "goals": 5,
+      "assists": 7,
+      "shots_on_target": 15,
+      "tackles": 82,
+      "interceptions": 54,
+      "yellow_cards": 6,
+      "red_cards": 0,
+      "rating": 7.31
+    }
+  },
+  {
+    "id": 105,
+    "name": "Virgil van Dijk",
+    "age": 34,
+    "nationality": "Netherlands",
+    "photo": "https://media.api-sports.io/football/players/909.png",
+    "team": {"id": 40, "name": "Liverpool", "logo": "https://media.api-sports.io/football/teams/40.png"},
+    "position": "CB",
+    "stats": {
+      "minutes": 3005,
+      "appearances": 34,
+      "goals": 4,
+      "assists": 1,
+      "shots_on_target": 10,
+      "tackles": 42,
+      "interceptions": 62,
+      "yellow_cards": 4,
+      "red_cards": 1,
+      "rating": 7.22
+    }
+  },
+  {
+    "id": 106,
+    "name": "Cole Palmer",
+    "age": 24,
+    "nationality": "England",
+    "photo": "https://media.api-sports.io/football/players/18687.png",
+    "team": {"id": 49, "name": "Chelsea", "logo": "https://media.api-sports.io/football/teams/49.png"},
+    "position": "CAM",
+    "stats": {
+      "minutes": 2775,
+      "appearances": 33,
+      "goals": 18,
+      "assists": 11,
+      "shots_on_target": 45,
+      "tackles": 31,
+      "interceptions": 18,
+      "yellow_cards": 4,
+      "red_cards": 0,
+      "rating": 7.69
+    }
+  },
+  {
+    "id": 107,
+    "name": "Kobbie Mainoo",
+    "age": 21,
+    "nationality": "England",
+    "photo": "https://media.api-sports.io/football/players/307829.png",
+    "team": {"id": 33, "name": "Manchester United", "logo": "https://media.api-sports.io/football/teams/33.png"},
+    "position": "CM",
+    "stats": {
+      "minutes": 1900,
+      "appearances": 27,
+      "goals": 3,
+      "assists": 4,
+      "shots_on_target": 9,
+      "tackles": 58,
+      "interceptions": 37,
+      "yellow_cards": 5,
+      "red_cards": 0,
+      "rating": 6.92
+    }
+  },
+  {
+    "id": 108,
+    "name": "William Saliba",
+    "age": 25,
+    "nationality": "France",
+    "photo": "https://media.api-sports.io/football/players/22092.png",
+    "team": {"id": 42, "name": "Arsenal", "logo": "https://media.api-sports.io/football/teams/42.png"},
+    "position": "CB",
+    "stats": {
+      "minutes": 3220,
+      "appearances": 36,
+      "goals": 2,
+      "assists": 1,
+      "shots_on_target": 5,
+      "tackles": 48,
+      "interceptions": 58,
+      "yellow_cards": 3,
+      "red_cards": 0,
+      "rating": 7.18
+    }
+  },
+  {
+    "id": 109,
+    "name": "Alexander Isak",
+    "age": 26,
+    "nationality": "Sweden",
+    "photo": "https://media.api-sports.io/football/players/307.png",
+    "team": {"id": 34, "name": "Newcastle", "logo": "https://media.api-sports.io/football/teams/34.png"},
+    "position": "ST",
+    "stats": {
+      "minutes": 2450,
+      "appearances": 30,
+      "goals": 22,
+      "assists": 4,
+      "shots_on_target": 43,
+      "tackles": 14,
+      "interceptions": 7,
+      "yellow_cards": 2,
+      "red_cards": 0,
+      "rating": 7.41
+    }
+  },
+  {
+    "id": 110,
+    "name": "Moisés Caicedo",
+    "age": 24,
+    "nationality": "Ecuador",
+    "photo": "https://media.api-sports.io/football/players/50275.png",
+    "team": {"id": 49, "name": "Chelsea", "logo": "https://media.api-sports.io/football/teams/49.png"},
+    "position": "CDM",
+    "stats": {
+      "minutes": 2850,
+      "appearances": 34,
+      "goals": 1,
+      "assists": 3,
+      "shots_on_target": 6,
+      "tackles": 91,
+      "interceptions": 63,
+      "yellow_cards": 9,
+      "red_cards": 0,
+      "rating": 7.08
+    }
+  },
+  {
+    "id": 111,
+    "name": "Anthony Gordon",
+    "age": 25,
+    "nationality": "England",
+    "photo": "https://media.api-sports.io/football/players/18950.png",
+    "team": {"id": 34, "name": "Newcastle", "logo": "https://media.api-sports.io/football/teams/34.png"},
+    "position": "LW",
+    "stats": {
+      "minutes": 2600,
+      "appearances": 32,
+      "goals": 12,
+      "assists": 10,
+      "shots_on_target": 31,
+      "tackles": 36,
+      "interceptions": 16,
+      "yellow_cards": 7,
+      "red_cards": 0,
+      "rating": 7.2
+    }
+  },
+  {
+    "id": 112,
+    "name": "João Pedro",
+    "age": 24,
+    "nationality": "Brazil",
+    "photo": "https://media.api-sports.io/football/players/10109.png",
+    "team": {"id": 51, "name": "Brighton", "logo": "https://media.api-sports.io/football/teams/51.png"},
+    "position": "CF",
+    "stats": {
+      "minutes": 2200,
+      "appearances": 31,
+      "goals": 14,
+      "assists": 6,
+      "shots_on_target": 34,
+      "tackles": 24,
+      "interceptions": 11,
+      "yellow_cards": 4,
+      "red_cards": 0,
+      "rating": 7.12
+    }
+  }
+]

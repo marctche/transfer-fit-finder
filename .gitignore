@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.cache/
+.env
+.env.*
+!.env.example
+.claude/
+.DS_Store
+.pytest_cache/
+*.md
+docs/
+design ref/
+.vercel
+
+# build/export artifacts (zip contains a copy of .env)
+*.zip
+*.docx
+*.pdf
+guide-preview/
+guide-render*/

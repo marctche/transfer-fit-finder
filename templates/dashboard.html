@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transfer Fit Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Application header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">TF</div>
+          <div>
+            <p class="eyebrow">Premier League recruitment</p>
+            <h1>Transfer Fit Finder</h1>
+          </div>
+        </div>
+        <nav class="top-actions" aria-label="Utility navigation">
+          <span class="mode-pill mode-{{ data_mode }}">{{ data_mode }} data</span>
+          <a class="nav-link" href="{{ url_for('api_docs') }}">API docs</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="control-panel card" aria-labelledby="filters-title">
+          <div>
+                <p class="eyebrow">Recruitment brief</p>
+                <h2 id="filters-title">Find a fit for the next role</h2>
+          </div>
+          <form class="filters" method="get" action="/">
+            <label>
+              <span>Club</span>
+              <select name="club">
+                {% for club in clubs %}
+                  <option value="{{ club.name }}" {% if club.name == current_club.name %}selected{% endif %}>{{ club.name }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>
+              <span>Need</span>
+              <select name="need">
+                {% for need in needs %}
+                  <option value="{{ need.id }}" {% if need.id == current_need %}selected{% endif %}>{{ need.label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Refresh shortlist</button>
+          </form>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="pitch-card card" aria-labelledby="pitch-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Team context</p>
+                <h2 id="pitch-title">{{ current_club.name }} predicted XI</h2>
+              </div>
+              <div class="formation-pill">
+                <span>{{ lineup.fixture.label }}</span>
+                <strong>{{ lineup.formation }}</strong>
+              </div>
+            </div>
+
+            <div class="pitch" role="img" aria-label="Football pitch showing a minutes-based predicted eleven">
+              <div class="pitch-line halfway"></div>
+              <div class="pitch-line center-circle"></div>
+              <div class="pitch-line box top-box"></div>
+              <div class="pitch-line box bottom-box"></div>
+              {% for player in lineup.players %}
+                <button
+                  class="lineup-token"
+                  type="button"
+                  style="--x: {{ player.x }}%; --y: {{ player.y }}%;"
+                  aria-label="{{ player.name }} {{ player.slot or player.position }}"
+                >
+                  {% if player.use_photo %}
+                    <img src="{{ player.photo }}" alt="" loading="lazy">
+                  {% else %}
+                    <span class="lineup-avatar avatar-fallback" aria-hidden="true">{{ player.initials }}</span>
+                  {% endif %}
+                  <span class="lineup-name">{{ player.name }}</span>
+                  <span class="lineup-pos">{{ player.slot or player.position }}</span>
+                </button>
+              {% endfor %}
+              {% if not lineup.players %}
+                <div class="pitch-empty">
+                  <p class="eyebrow">Predicted XI unavailable</p>
+                  <strong>{{ current_club.name }}</strong>
+                  <span>The free player-season data available right now does not include enough club players to draw a minutes-based XI.</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="pitch-footer">
+              <span>{{ lineup.fixture.date }}</span>
+              <span>{{ lineup.fixture.matchup }}</span>
+              <span class="soft-warning">{{ lineup.data_mode }}</span>
+            </div>
+          </article>
+
+          <aside class="shortlist-card card" aria-labelledby="shortlist-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Ranked recommendations</p>
+                <h2 id="shortlist-title">Shortlist</h2>
+              </div>
+              <span class="score-key">Fit /100</span>
+            </div>
+            <div class="shortlist" role="list">
+              {% for recommendation in recommendations %}
+                <button
+                  class="shortlist-row {% if loop.first %}is-active{% endif %}"
+                  type="button"
+                  role="listitem"
+                  data-index="{{ loop.index0 }}"
+                  aria-label="Select {{ recommendation.player.name }} with fit score {{ recommendation.fit_score }}"
+                >
+                  <span class="rank">{{ loop.index }}</span>
+                  {% if recommendation.player.use_photo %}
+                    <img class="avatar" src="{{ recommendation.player.photo }}" alt="" loading="lazy">
+                  {% else %}
+                    <span class="avatar avatar-fallback" aria-hidden="true">{{ recommendation.player.initials }}</span>
+                  {% endif %}
+                  <span class="player-summary">
+                    <strong>{{ recommendation.player.name }}</strong>
+                    <small>
+                      <img src="{{ recommendation.player.team.logo }}" alt="" loading="lazy">
+                      {{ recommendation.player.team.name }} · {{ recommendation.player.position }}
+                    </small>
+                  </span>
+                  <span class="fit-pill score-{{ recommendation.score_tone }}">{{ recommendation.fit_score }}</span>
+                </button>
+              {% endfor %}
+            </div>
+          </aside>
+
+          <article class="detail-card card" aria-labelledby="detail-title">
+            <div class="detail-top">
+              <div class="detail-identity">
+                {% if selected and selected.player.use_photo %}
+                  <span id="detail-avatar" class="detail-avatar has-photo" style="background-image: url('{{ selected.player.photo }}')" aria-hidden="true"></span>
+                {% else %}
+                  <span id="detail-avatar" class="detail-avatar avatar-fallback" aria-hidden="true">{{ selected.player.initials if selected else "PL" }}</span>
+                {% endif %}
+                <div>
+                  <p class="eyebrow">Selected target</p>
+                  <h2 id="detail-title">{{ selected.player.name if selected else "No player selected" }}</h2>
+                  <p id="detail-meta">{{ selected.player.team.name if selected else "" }} · {{ selected.player.position if selected else "" }}</p>
+                </div>
+              </div>
+              <div id="detail-score-box" class="big-score score-{{ selected.score_tone if selected else 'low' }}">
+                <span id="detail-score">{{ selected.fit_score if selected else 0 }}</span>
+                <small>/100</small>
+              </div>
+            </div>
+
+            <div class="radar-card" aria-label="Fit score components: output, role, minutes, rating, and discipline">
+              <div class="radar-heading">
+                <span class="label">Fit components</span>
+                <span class="muted">0-100 normalized</span>
+              </div>
+              <svg class="radar-chart" viewBox="0 0 320 280" role="img" aria-label="Labeled radar chart of selected player's fit score components">
+                <polygon class="radar-grid outer" points="160,34 280,122 234,244 86,244 40,122"></polygon>
+                <polygon class="radar-grid middle" points="160,78 232,131 204,204 116,204 88,131"></polygon>
+                <line class="radar-axis" x1="160" y1="140" x2="160" y2="34"></line>
+                <line class="radar-axis" x1="160" y1="140" x2="280" y2="122"></line>
+                <line class="radar-axis" x1="160" y1="140" x2="234" y2="244"></line>
+                <line class="radar-axis" x1="160" y1="140" x2="86" y2="244"></line>
+                <line class="radar-axis" x1="160" y1="140" x2="40" y2="122"></line>
+                <polygon id="detail-radar-polygon" class="radar-shape score-{{ selected.score_tone if selected else 'low' }}" points="160,70 238,128 200,196 116,202 76,128"></polygon>
+                <circle id="radar-point-output" class="radar-point" cx="160" cy="70" r="4"></circle>
+                <circle id="radar-point-role" class="radar-point" cx="238" cy="128" r="4"></circle>
+                <circle id="radar-point-minutes" class="radar-point" cx="200" cy="196" r="4"></circle>
+                <circle id="radar-point-rating" class="radar-point" cx="116" cy="202" r="4"></circle>
+                <circle id="radar-point-discipline" class="radar-point" cx="76" cy="128" r="4"></circle>
+                <text class="radar-label" x="160" y="20" text-anchor="middle">Output</text>
+                <text class="radar-label" x="288" y="116" text-anchor="start">Role Fit</text>
+                <text class="radar-label" x="235" y="262" text-anchor="middle">Minutes</text>
+                <text class="radar-label" x="85" y="262" text-anchor="middle">Rating</text>
+                <text class="radar-label" x="32" y="116" text-anchor="end">Discipline</text>
+              </svg>
+            </div>
+
+            <p class="reason" id="detail-reason">{{ selected.reason if selected else "" }}</p>
+
+            <div class="insight-grid">
+              <div>
+                <h3>Strengths</h3>
+                <ul id="detail-strengths">
+                  {% if selected %}
+                    {% for strength in selected.strengths %}
+                      <li>{{ strength }}</li>
+                    {% endfor %}
+                  {% endif %}
+                </ul>
+              </div>
+              <div>
+                <h3>Risks</h3>
+                <ul id="detail-risks">
+                  {% if selected %}
+                    {% for risk in selected.risks %}
+                      <li>{{ risk }}</li>
+                    {% endfor %}
+                  {% endif %}
+                </ul>
+              </div>
+            </div>
+
+            <a id="detail-json" class="secondary-button" href="/api/player/{{ selected.player.id if selected else 0 }}">View player JSON</a>
+          </article>
+
+          <article class="stats-card card" aria-labelledby="stats-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Transparent scoring</p>
+                <h2 id="stats-title">Raw shortlist stats</h2>
+              </div>
+              <span class="muted">Season {{ season }}/{{ season + 1 }}</span>
+            </div>
+            <div class="table-wrap">
+              <table id="stats-table">
+                <colgroup>
+                  <col class="col-player">
+                  <col class="col-age">
+                  <col class="col-pos">
+                  <col class="col-goals">
+                  <col class="col-assists">
+                  <col class="col-minutes">
+                  <col class="col-cards">
+                  <col class="col-fit">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th aria-sort="none"><button class="sort-button" type="button" data-sort="player" data-type="text">Player <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th aria-sort="none"><button class="sort-button" type="button" data-sort="age" data-type="number">Age <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th aria-sort="none"><button class="sort-button" type="button" data-sort="position" data-type="text">Pos <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th aria-sort="none"><button class="sort-button" type="button" data-sort="goals" data-type="number">Goals <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th aria-sort="none"><button class="sort-button" type="button" data-sort="assists" data-type="number">Assists <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th aria-sort="none"><button class="sort-button" type="button" data-sort="minutes" data-type="number">Minutes <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th aria-sort="none"><button class="sort-button" type="button" data-sort="cards" data-type="number">Cards <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th aria-sort="descending"><button class="sort-button is-active" type="button" data-sort="fit" data-type="number">Fit <span class="sort-indicator" aria-hidden="true">↓</span></button></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in recommendations %}
+                    <tr
+                      data-player="{{ item.player.name }}"
+                      data-age="{{ item.player.age }}"
+                      data-position="{{ item.player.position }}"
+                      data-goals="{{ item.player.stats.goals }}"
+                      data-assists="{{ item.player.stats.assists }}"
+                      data-minutes="{{ item.player.stats.minutes }}"
+                      data-cards="{{ item.player.stats.yellow_cards + item.player.stats.red_cards }}"
+                      data-fit="{{ item.fit_score }}"
+                    >
+                      <td>{{ item.player.name }}</td>
+                      <td>{{ item.player.age }}</td>
+                      <td>{{ item.player.position }}</td>
+                      <td>{{ item.player.stats.goals }}</td>
+                      <td>{{ item.player.stats.assists }}</td>
+                      <td>{{ item.player.stats.minutes }}</td>
+                      <td>{{ item.player.stats.yellow_cards + item.player.stats.red_cards }}</td>
+                      <td><span class="table-score score-{{ item.score_tone }}">{{ item.fit_score }}</span></td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script id="recommendations-data" type="application/json">{{ recommendations | tojson }}</script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
